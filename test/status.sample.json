@@ -1,0 +1,57 @@
+{
+  "schema": "memwatch/1",
+  "updated": "2026-12-22T17:30:02.123-08:00",
+  "updated_unix_ms": 1798000202123,
+  "level": "healthy",
+  "level_reason": "9.1 GB available",
+  "memory": { "total_mb": 23650, "available_mb": 9300, "used_pct": 61,
+              "commit_used_mb": 20000, "commit_limit_mb": 54000, "commit_pct": 37, "compressed_mb": 240 },
+  "pressure": { "hard_faults_per_sec": 120, "paging": "none", "sustained_heavy": false },
+  "budget": {
+    "reserve_floor_mb": 1892,
+    "reserved_mb": 3000,
+    "available_for_new_work_mb": 4408,
+    "agent_avg_mb": 650,
+    "room_for_agents": 6
+  },
+  "agents": [
+    { "pid": 26228, "kind": "claude", "host": "Orca", "cwd": "C:\\src\\shop\\.worktrees\\feat-checkout",
+      "label": "shop/feat-checkout", "mb": 560, "processes": 5, "mcp_mb": 250,
+      "growth_mb_per_min": 3.2, "leak_suspect": false, "age_min": 42 },
+    { "pid": 31044, "kind": "codex", "host": "Orca", "cwd": "C:\\src\\api\\.worktrees\\fix-auth",
+      "label": "api/fix-auth", "mb": 2410, "processes": 9, "mcp_mb": 180,
+      "growth_mb_per_min": 85.0, "leak_suspect": true, "age_min": 17 },
+    { "pid": 18820, "kind": "claude", "host": "Terminal", "cwd": "C:\\src\\coordinator",
+      "label": "src/coordinator", "mb": 940, "processes": 7, "mcp_mb": 310,
+      "growth_mb_per_min": 0.4, "leak_suspect": false, "age_min": 188 },
+    { "pid": 40112, "kind": "claude", "host": "Orca", "cwd": "C:\\src\\shop\\.worktrees\\docs-pass",
+      "label": "shop/docs-pass", "mb": 480, "processes": 4, "mcp_mb": 240,
+      "growth_mb_per_min": -1.1, "leak_suspect": false, "age_min": 9 },
+    { "pid": 12904, "kind": "cursor", "host": "Cursor", "cwd": "C:\\src\\web",
+      "label": "src/web", "mb": 1320, "processes": 14, "mcp_mb": 0,
+      "growth_mb_per_min": 1.0, "leak_suspect": false, "age_min": 301 }
+  ],
+  "groups": [
+    { "name": "Chrome", "kind": "chrome", "count": 19, "mb": 1050 },
+    { "name": "Agents", "kind": "agent", "count": 5, "mb": 5710 },
+    { "name": "WSL/Docker", "kind": "wsl", "count": 1, "mb": 2300 },
+    { "name": "Cursor", "kind": "app", "count": 14, "mb": 1320 },
+    { "name": "dwm", "kind": "system", "count": 1, "mb": 410 }
+  ],
+  "wsl": { "running": true, "mb": 2300 },
+  "containers": [
+    { "id": "a1b2c3", "name": "postgres", "mem_mb": 512, "mem_pct": 6.4, "cpu_pct": 0.3 },
+    { "id": "d4e5f6", "name": "redis", "mem_mb": 38, "mem_pct": 0.5, "cpu_pct": 0.1 }
+  ],
+  "leaks": [
+    { "pid": 31511, "name": "node", "label": "api/fix-auth", "mb": 2100, "growth_mb_per_min": 85, "window_min": 8 }
+  ],
+  "recommendation": {
+    "title": "End runaway node in api/fix-auth",
+    "detail": "node (pid 31511) grew to 2.1 GB at +85 MB/min over 8 min",
+    "action": "end_process"
+  },
+  "reservations": [
+    { "id": "r-20261222-172800-ab12", "label": "build api", "mb": 3000, "used_mb": 0, "effective_mb": 3000, "owner_pid": null, "expires": "2026-12-22T17:58:00.000-08:00" }
+  ]
+}

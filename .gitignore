@@ -1,0 +1,16 @@
+# Build output
+MemWatchTray.exe
+# Runtime data: contains app names, project folders and branch names. Never commit.
+/history/
+/digests/
+/reservations/
+/status.json*
+/state.json
+/tray-state.json
+/tray.heartbeat
+/tray.quit
+/memwatch.csv*
+*.log
+*.bak*
+test/sandbox/
+test/digest-sandbox/
