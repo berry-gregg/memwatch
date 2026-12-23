@@ -46,6 +46,17 @@ MemWatch showed that much of each agent's memory was MCP servers it rarely used.
 
 <sub>Free memory was measured. Per-session figures are estimates based on measured server sizes. Your results will vary. [How we measured](docs/RESULTS.md)</sub>
 
+### Get the same savings
+
+Start with MCP servers, because every agent loads its own copy:
+
+```powershell
+claude mcp list                     # then: claude mcp remove <name> -s user
+codex mcp list                      # then: codex mcp remove <name>
+```
+
+The [trimming guide](docs/TRIM.md) covers the rest, with undo steps: Windows AI background service, Docker limit and startup apps.
+
 ## Install
 
 ```powershell
@@ -87,6 +98,7 @@ The [full agent guide](docs/AGENTS-memwatch.md) covers sizing, memory levels and
 - [Setup and privacy](docs/SETUP.md): start with Windows, daily digest, stored data, uninstall
 - [Agent guide](docs/AGENTS-memwatch.md): the full protocol for coding agents
 - [Data contract](docs/CONTRACT.md): file formats for building on top of MemWatch
+- [Trimming guide](docs/TRIM.md): commands to cut memory use on Windows
 - [Results](docs/RESULTS.md): how the savings were measured
 
 ## Contributing
