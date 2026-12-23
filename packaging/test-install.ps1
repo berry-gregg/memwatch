@@ -47,3 +47,4 @@ Check 'uninstall removes scheduled tasks' (-not (TaskExists 'MemWatch') -and -no
 Check 'removed from installed apps' (-not (Entry))
 if ($failed) { throw "$failed check(s) failed" }
 'All install checks passed'
+exit 0   # the exit-code check above leaves a non-zero LASTEXITCODE behind
