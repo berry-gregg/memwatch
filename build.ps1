@@ -7,7 +7,7 @@ $csc  = "$fw\csc.exe"; $lang = @()
 $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
 if (Test-Path $vswhere) {
     $roslyn = & $vswhere -latest -products * -find 'MSBuild\**\Bin\Roslyn\csc.exe' | Select-Object -First 1
-    if ($roslyn) { $csc = $roslyn; $lang = '/langversion:7.3' }
+    if ($roslyn) { $csc = $roslyn; $lang = @('/langversion:7.3') }
 }
 $refs = 'System.dll','System.Core.dll','System.Drawing.dll','System.Windows.Forms.dll','System.Management.dll','System.Web.Extensions.dll' | ForEach-Object { "/r:$fw\$_" }
 $src  = Get-ChildItem "$here\src\*.cs" | ForEach-Object FullName
