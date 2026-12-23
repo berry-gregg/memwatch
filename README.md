@@ -11,7 +11,7 @@ A tray app that shows what every agent is using, and a CLI that lets agents chec
 ![Node 18+](https://img.shields.io/badge/Node-18%2B-6CCB5F?style=flat-square)
 ![No dependencies](https://img.shields.io/badge/dependencies-none-9D9D9D?style=flat-square)
 
-[Results](#results) · [Install](#install) · [Usage](#usage) · [Set up your agents](#set-up-your-agents) · [Docs](#docs)
+[Results](#results) | [Install](#install) | [Usage](#usage) | [Set up your agents](#set-up-your-agents) | [Docs](#docs)
 
 </div>
 
@@ -22,7 +22,7 @@ A tray app that shows what every agent is using, and a CLI that lets agents chec
 <div align="center">
 <img src="docs/images/tray.png" width="720" alt="The MemWatch taskbar icon in three states: white 64, amber 85 and red 94">
 
-<sub>White: healthy &nbsp;·&nbsp; Amber: tight, above 80% &nbsp;·&nbsp; Red: critical, above 92% or paging heavily</sub>
+<sub>White: healthy  |  Amber: tight, above 80%  |  Red: critical, above 92% or paging heavily</sub>
 </div>
 
 **When you click it:** see your agents, apps and containers, with one suggested fix when something needs attention.
