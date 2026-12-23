@@ -193,12 +193,11 @@ namespace MemWatch
             using (var f = F(Fonts.TextSemi, 12))
             {
                 string st = level == Level.Healthy ? "Healthy" : level == Level.Tight ? "Tight" : "Critical";
-                int pw = TextW(g, st, f) + S(30), ph = S(22);
+                int tw = TextW(g, st, f), pw = tw + S(24), ph = S(22);
                 var pr = new Rectangle(x1 - pw, y, pw, ph);
                 g.SmoothingMode = SmoothingMode.AntiAlias;
                 using (var path = Round(pr, ph / 2f)) using (var b = new SolidBrush(A(lc, t.Light ? 28 : 38))) g.FillPath(b, path);
-                using (var b = new SolidBrush(lc)) g.FillEllipse(b, pr.X + S(10), pr.Y + (ph - S(7)) / 2f, S(7), S(7));
-                Txt(g, st, f, lc, pr.X + S(22), pr.Y + (ph - f.Height) / 2);
+                Txt(g, st, f, lc, pr.X + (pw - tw) / 2, pr.Y + (ph - f.Height) / 2);
             }
             y += S(26);
 
@@ -248,9 +247,8 @@ namespace MemWatch
             else
             {
                 using (var path = Round(card, S(8))) using (var b = new SolidBrush(t.Surface)) g.FillPath(b, path);
-                using (var b = new SolidBrush(t.Ok)) g.FillEllipse(b, card.X + S(16), card.Y + S(19), S(8), S(8));
-                using (var f = F(Fonts.TextSemi, 13)) Txt(g, "All clear", f, t.Text, card.X + S(32), card.Y + S(13));
-                using (var f = F(Fonts.Text, 12)) Txt(g, Fmt.MBs(Sampler.BudgetMB(snap)) + " free for new work \u00B7 no leaks detected", f, t.Muted, card.X + S(32), card.Y + S(34), card.Width - S(44));
+                using (var f = F(Fonts.TextSemi, 13)) Txt(g, "All clear", f, t.Text, card.X + S(14), card.Y + S(13));
+                using (var f = F(Fonts.Text, 12)) Txt(g, Fmt.MBs(Sampler.BudgetMB(snap)) + " free for new work \u00B7 no leaks detected", f, t.Muted, card.X + S(14), card.Y + S(34), card.Width - S(28));
             }
             y += S(64 + 16);
 
