@@ -13,12 +13,27 @@ A tray app that shows what every agent is using, and a CLI that lets agents chec
 
 [Results](#results) · [Install](#install) · [Usage](#usage) · [Set up your agents](#set-up-your-agents) · [Docs](#docs)
 
-<br>
+</div>
 
-<img src="docs/images/agents.png" width="340" alt="MemWatch warning that one agent is growing by 85 MB per minute"> &nbsp;&nbsp; <img src="docs/images/apps.png" width="340" alt="MemWatch showing healthy memory and the largest apps">
+## See it in action
 
-<sub>Sample data</sub>
+**In your taskbar:** the icon shows how much memory is in use, and changes color as it fills up.
 
+<div align="center">
+<img src="docs/images/tray.png" width="720" alt="The MemWatch taskbar icon in three states: white 64, amber 85 and red 94">
+
+<sub>White: healthy &nbsp;·&nbsp; Amber: tight, above 80% &nbsp;·&nbsp; Red: critical, above 92% or paging heavily</sub>
+</div>
+
+**When you click it:** see your agents, apps and containers, with one suggested fix when something needs attention.
+
+<div align="center">
+
+| Agents | Apps | Docker |
+|:---:|:---:|:---:|
+| <img src="docs/images/agents.png" width="260" alt="Agents tab warning that one agent is growing by 85 MB per minute"> | <img src="docs/images/apps.png" width="260" alt="Apps tab listing the largest apps"> | <img src="docs/images/docker.png" width="260" alt="Docker tab listing containers and the WSL total"> |
+
+<sub>Shown with sample data</sub>
 </div>
 
 ## Features
