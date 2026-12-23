@@ -15,7 +15,7 @@ $out  = "$here\MemWatchTray.exe"
 # Only stop the copy we are about to overwrite, not another install.
 $running = @(Get-Process MemWatchTray -ErrorAction SilentlyContinue | Where-Object Path -eq $out)
 $running | Stop-Process -Force
-& $csc /nologo /target:winexe /optimize+ /platform:x64 @lang /out:"$out" @refs @src
+& $csc /nologo /target:winexe /optimize+ /platform:x64 /win32icon:"$here\packaging\memwatch.ico" @lang /out:"$out" @refs @src
 if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
 "Built $out with $csc"
 if ($running.Count) { Start-Process $out; 'Restarted tray app' }

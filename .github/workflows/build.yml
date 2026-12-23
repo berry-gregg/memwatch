@@ -1,0 +1,59 @@
+name: Build
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        shell: powershell
+        run: .\build.ps1
+      - name: Test the CLI
+        run: node test\test-cli.mjs
+      - name: Build the installer
+        shell: powershell
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup --version 6.4.0 -y --no-progress; if ($LASTEXITCODE) { throw 'Inno Setup install failed' } }
+          & $iscc /Qp packaging\memwatch.iss
+          if ($LASTEXITCODE) { throw 'Installer build failed' }
+          $h = (Get-FileHash dist\MemWatch-Setup.exe -Algorithm SHA256).Hash.ToLower()
+          "$h  MemWatch-Setup.exe" | Set-Content dist\SHA256SUMS.txt -Encoding ascii
+      - name: Install, upgrade and uninstall
+        shell: powershell
+        run: .\packaging\test-install.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer
+          path: dist/
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: installer
+          path: dist
+      - name: Publish the tested installer
+        shell: powershell
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $v = [regex]::Match((Get-Content src\AssemblyInfo.cs -Raw), 'InformationalVersion\("([^"]+)"').Groups[1].Value
+          if ("v$v" -ne $env:GITHUB_REF_NAME) { throw "Tag $env:GITHUB_REF_NAME does not match version $v" }
+          gh release create $env:GITHUB_REF_NAME dist\MemWatch-Setup.exe dist\SHA256SUMS.txt --title "MemWatch $v" --generate-notes
+          if ($LASTEXITCODE) { throw 'Release failed' }

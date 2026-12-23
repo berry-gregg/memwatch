@@ -106,12 +106,12 @@ Before starting sub-agents or builds, run `memwatch budget --json` and stay with
 Wrap heavy commands: `memwatch run <size> --label "<what>" -- <command>`.
 ```
 
-The [full agent guide](docs/AGENTS-memwatch.md) covers sizing, memory levels and leaks.
+The [full agent guide](skills/memwatch/SKILL.md) covers sizing, memory levels and leaks.
 
 ## Docs
 
 - [Setup and privacy](docs/SETUP.md): start with Windows, daily digest, stored data, uninstall
-- [Agent guide](docs/AGENTS-memwatch.md): the full protocol for coding agents
+- [Agent guide](skills/memwatch/SKILL.md): the full protocol for coding agents
 - [Data contract](docs/CONTRACT.md): file formats for building on top of MemWatch
 - [Trimming guide](docs/TRIM.md): commands to cut memory use on Windows
 - [Results](docs/RESULTS.md): how the savings were measured

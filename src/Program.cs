@@ -178,11 +178,15 @@ namespace MemWatch
             if (!(newCritical || newRunaway || leak != null) || (DateTime.Now - lastAlertAt).TotalMinutes < 15 || fly.Visible) return;
             if (leak != null) alertedLeaks.Add(leak.Pid);
             var rec = Sampler.Recommend(s, lv);
-            string title = newRunaway ? "Runaway process" : leak != null ? "Possible memory leak" : "Memory critical \u00B7 " + Fmt.GB(s.Avail) + " free";
-            string body = (rec != null ? rec.Title + ". " : "") + "Click to review.";
-            tray.ShowBalloonTip(6000, title, body, ToolTipIcon.Warning);
+            tray.ShowBalloonTip(6000, AlertTitle(s, newRunaway, leak != null), AlertBody(rec), ToolTipIcon.Warning);
             lastAlertAt = DateTime.Now;
         }
+
+        internal static string AlertTitle(Snap s, bool runaway, bool leak)
+        {
+            return runaway ? "Runaway process" : leak ? "Possible memory leak" : "Memory critical \u00B7 " + Fmt.GB(s.Avail) + " free";
+        }
+        internal static string AlertBody(Rec rec) { return (rec != null ? rec.Title + ". " : "") + "Click to review."; }
 
         static void UpdateGlyph(Snap s, Level lv)
         {

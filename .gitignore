@@ -14,3 +14,4 @@ MemWatchTray.exe
 *.bak*
 test/sandbox/
 test/digest-sandbox/
+/dist/

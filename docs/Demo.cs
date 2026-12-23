@@ -3,7 +3,9 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
+using System.Drawing.Imaging;
 using System.Drawing.Text;
+using System.IO;
 using System.Reflection;
 using System.Windows.Forms;
 
@@ -102,6 +104,71 @@ namespace MemWatch
             }
         }
 
+        // The alert text comes from the app; the notification frame around it is drawn.
+        static void SaveAlerts(string path)
+        {
+            var leak = Sample(5200, true);
+            var run = Sample(5200, false);
+            run.RunawayPid = 1; run.RunawayName = "codex \u00B7 api/fix-auth"; run.RunawayBytes = 4700 * MB; run.RunawayPids = new List<int> { 1 };
+            var items = new[] {
+                Tuple.Create(Program.AlertTitle(leak, false, true), Program.AlertBody(Sampler.Recommend(leak, Sampler.Eval(leak)))),
+                Tuple.Create(Program.AlertTitle(run, true, false), Program.AlertBody(Sampler.Recommend(run, Sampler.Eval(run)))) };
+            const int PW = 710, Gap = 24, H = 160;
+            using (var img = new Bitmap(PW * 2 + Gap, H))
+            using (var g = Graphics.FromImage(img))
+            using (var bg = new SolidBrush(Color.FromArgb(44, 44, 44)))
+            using (var white = new SolidBrush(Color.FromArgb(243, 243, 243)))
+            using (var muted = new SolidBrush(Color.FromArgb(170, 170, 170)))
+            using (var small = new Font("Segoe UI", 22, GraphicsUnit.Pixel))
+            using (var bold = new Font("Segoe UI Semibold", 27, GraphicsUnit.Pixel))
+            using (var text = new Font("Segoe UI", 25, GraphicsUnit.Pixel))
+            {
+                g.SmoothingMode = SmoothingMode.AntiAlias; g.TextRenderingHint = TextRenderingHint.AntiAlias; g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+                for (int i = 0; i < 2; i++)
+                {
+                    int x = i * (PW + Gap);
+                    using (var p = Rounded(x, 0, PW - 1, H - 1, 20)) g.FillPath(bg, p);
+                    using (var icon = IconBitmap(32)) g.DrawImage(icon, x + 28, 22, 32, 32);
+                    g.DrawString("MemWatch", small, muted, x + 70, 23);
+                    g.DrawString(items[i].Item1, bold, white, x + 26, 70);
+                    g.DrawString(items[i].Item2, text, muted, new RectangleF(x + 26, 110, PW - 50, 44));
+                }
+                img.Save(path);
+            }
+        }
+
+        static Bitmap IconBitmap(int n)
+        {
+            var b = new Bitmap(n, n); float u = n / 32f;
+            using (var g = Graphics.FromImage(b))
+            using (var bg = new SolidBrush(Color.FromArgb(30, 30, 30)))
+            {
+                g.SmoothingMode = SmoothingMode.AntiAlias;
+                using (var p = Rounded(0, 0, n - 0.5f, n - 0.5f, 14 * u)) g.FillPath(bg, p);
+                var bars = new[] { Tuple.Create(9f, Color.FromArgb(108, 203, 95)), Tuple.Create(14f, Color.FromArgb(96, 205, 255)), Tuple.Create(19f, Color.FromArgb(252, 185, 0)) };
+                for (int i = 0; i < 3; i++)
+                    using (var c = new SolidBrush(bars[i].Item2)) using (var p = Rounded((6 + i * 7.25f) * u, (26 - bars[i].Item1) * u, 5.5f * u, bars[i].Item1 * u, 3 * u)) g.FillPath(c, p);
+            }
+            return b;
+        }
+
+        static void SaveIcon(string path)
+        {
+            var sizes = new[] { 16, 24, 32, 48, 64, 256 }; var data = new List<byte[]>();
+            foreach (int n in sizes) using (var b = IconBitmap(n)) using (var m = new MemoryStream()) { b.Save(m, ImageFormat.Png); data.Add(m.ToArray()); }
+            using (var w = new BinaryWriter(File.Create(path)))
+            {
+                w.Write((short)0); w.Write((short)1); w.Write((short)sizes.Length);
+                int offset = 6 + 16 * sizes.Length;
+                for (int i = 0; i < sizes.Length; i++)
+                {
+                    byte d = (byte)(sizes[i] == 256 ? 0 : sizes[i]);
+                    w.Write(d); w.Write(d); w.Write((short)0); w.Write((short)1); w.Write((short)32); w.Write(data[i].Length); w.Write(offset); offset += data[i].Length;
+                }
+                foreach (var d in data) w.Write(d);
+            }
+        }
+
         static GraphicsPath Rounded(float x, float y, float w, float h, float d)
         {
             var p = new GraphicsPath();
@@ -116,6 +183,8 @@ namespace MemWatch
             Save(args[0] + "\\agents.png", Sample(5200, true), "agents", 2f);
             Save(args[0] + "\\apps.png", Sample(11800, false), "apps", 2f);
             Save(args[0] + "\\docker.png", Sample(11800, false), "docker", 2f);
+            SaveAlerts(args[0] + "\\alerts.png");
+            SaveIcon(args[1]);
             SaveTray(args[0] + "\\tray.png");
         }
     }
