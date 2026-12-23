@@ -29,6 +29,7 @@ jobs:
           $h = (Get-FileHash dist\MemWatch-Setup.exe -Algorithm SHA256).Hash.ToLower()
           "$h  MemWatch-Setup.exe" | Set-Content dist\SHA256SUMS.txt -Encoding ascii
       - name: Install, upgrade and uninstall
+        timeout-minutes: 6
         shell: powershell
         run: .\packaging\test-install.ps1
       - uses: actions/upload-artifact@v4

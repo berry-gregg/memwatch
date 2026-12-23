@@ -12,7 +12,13 @@ function UserPath { [Environment]::GetEnvironmentVariable('Path', 'User') }
 function Entry { Get-ItemProperty $unins -ErrorAction SilentlyContinue | Where-Object DisplayName -like 'MemWatch*' }
 function TaskExists($n) { [bool](Get-ScheduledTask -TaskName $n -ErrorAction SilentlyContinue) }
 function WaitFor([scriptblock]$test, $seconds = 40) { for ($i = 0; $i -lt $seconds; $i++) { if (& $test) { return $true }; Start-Sleep 1 }; return $false }
-function Install { $p = Start-Process $setup '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TASKS="startup,cli,skill,digest,watchdog" /LOG=install.log' -Wait -PassThru; $p.ExitCode }
+# Not Start-Process -Wait: that also waits for the tray app that setup opens.
+function RunExe($file, $arguments) {
+    $p = [Diagnostics.Process]::Start($file, $arguments)
+    if (-not $p.WaitForExit(120000)) { $p.Kill(); return 'timed out' }
+    $p.ExitCode
+}
+function Install { RunExe $setup '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TASKS="startup,cli,skill,digest,watchdog"' }
 
 New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude", "$env:USERPROFILE\.codex" | Out-Null
 Check 'install exits 0' ((Install) -eq 0)
@@ -31,7 +37,7 @@ Check 'upgrade over a running copy exits 0' ((Install) -eq 0)
 Check 'running again after upgrade' (WaitFor { Get-Process MemWatchTray -ErrorAction SilentlyContinue })
 Check 'PATH entry not duplicated' (@((UserPath) -split ';' | Where-Object { $_ -like "$app\cli*" }).Count -eq 1)
 
-Start-Process "$app\unins000.exe" '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -Wait
+Check 'uninstall exits 0' ((RunExe "$app\unins000.exe" '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART') -eq 0)
 Check 'uninstall removes the folder' (WaitFor { -not (Test-Path $app) })
 Check 'uninstall stops the app' (-not (Get-Process MemWatchTray -ErrorAction SilentlyContinue))
 Check 'uninstall cleans the PATH' ((UserPath) -notlike "*$app*")

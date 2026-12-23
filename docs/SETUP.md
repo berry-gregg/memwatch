@@ -1,5 +1,7 @@
 # Setup and privacy
 
+The installer offers starting with Windows, the daily report and automatic restart as checkboxes. The commands below are for source builds.
+
 ## Start with Windows
 Right-click the tray icon and tick **Start with Windows**.
 
@@ -29,9 +31,13 @@ To label agents, MemWatch reads the command line and working directory of your o
 - Memory figures are private (reserved) bytes, so they are higher than Task Manager's default column.
 
 ## Uninstall
+If you used the installer, uninstall MemWatch from Windows Settings. This also deletes its logs and reports.
+
+For a source build:
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\cli\install-cli.ps1 -Remove
 powershell -ExecutionPolicy Bypass -File .\install-digest.ps1 -Remove
+powershell -ExecutionPolicy Bypass -File .\install-skill.ps1 -Remove
 Unregister-ScheduledTask -TaskName MemWatch -Confirm:$false
 ```
 Untick **Start with Windows**, quit from the tray menu, then delete the folder.
